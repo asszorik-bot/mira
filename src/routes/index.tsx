@@ -30,7 +30,7 @@ import { cn } from "@/lib/utils";
 
 const TITLE = "Кадровое делопроизводство с Мирой Касимовой — курс в Казахстане";
 const DESCRIPTION =
-  "Трудовое законодательство меняется. Курс по кадровому делопроизводству от практика с опытом 20+ лет: самостоятельно, онлайн с экспертом или офлайн в Актобе.";
+  "Курс по кадровому делопроизводству и HR-услуги Миры Касимовой. Более 15 лет опыта в HR и управлении персоналом. Онлайн и в Актобе.";
 
 // The home route ships no og:image, so serve-time hosting can inject the
 // project's social preview (explicit og:image or latest screenshot).
@@ -52,6 +52,7 @@ const NAV = [
   { href: "#changes", label: "Что меняется" },
   { href: "#audience", label: "Кому подойдёт" },
   { href: "#expert", label: "Эксперт" },
+  { href: "#services", label: "Услуги" },
   { href: "#pricing", label: "Форматы и цены" },
   { href: "#reviews", label: "Отзывы" },
 ];
@@ -105,6 +106,14 @@ const OUTCOMES = [
     title: "Система вместо хаоса",
     text: "Выстраиваете кадровый учёт так, чтобы он работал сам, а не держался на памяти одного человека.",
   },
+];
+
+const HR_SERVICES = [
+  "Обучение специалистов по кадровому делопроизводству с содействием в трудоустройстве",
+  "Обучение членов согласительных комиссий",
+  "Кадровый аутсорсинг и HR-консалтинг",
+  "Консультации и сопровождение внедрения 1С:ЗУП по кадровому учёту и расчёту заработной платы",
+  "Комплексные HR-услуги: подбор, обучение, развитие и сопровождение персонала",
 ];
 
 // Example reviews: placeholders until the owner sends real ones.
@@ -295,16 +304,17 @@ function Index() {
               </dl>
             </div>
 
-            <div className="relative">
-              <VideoSlot
-                title={`${EXPERT.name}: о себе и о курсе`}
-                note="Видео 5–8 минут · скоро здесь"
+            <figure className="relative overflow-hidden rounded-3xl bg-neutral-950 shadow-soft">
+              <img
+                src="/images/mira-kassimova-office.jpg"
+                alt="Мира Касимова за работой"
+                className="aspect-[4/5] w-full object-cover object-center lg:aspect-[5/6]"
               />
-              <div className="absolute -bottom-6 left-4 max-w-[16rem] rounded-2xl glass p-4 shadow-soft sm:-left-6">
-                <p className="text-sm font-semibold">«Объясняю сложное кадровое право простым языком»</p>
-                <p className="mt-1 text-xs text-muted-foreground">{EXPERT.name}</p>
-              </div>
-            </div>
+              <figcaption className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/80 via-black/35 to-transparent px-6 pb-6 pt-20 text-white sm:px-8 sm:pb-8">
+                <p className="font-display text-2xl font-semibold">{EXPERT.name}</p>
+                <p className="mt-1 text-sm text-white/80">HR, обучение и развитие команд</p>
+              </figcaption>
+            </figure>
           </div>
         </section>
 
@@ -370,39 +380,45 @@ function Index() {
         </section>
 
         {/* Expert */}
-        <section id="expert" className="mx-auto max-w-6xl px-4 py-20">
-          <div className="grid items-center gap-12 lg:grid-cols-2">
-            <VideoSlot
-              title="Видеопрезентация эксперта и курса"
-              note="Видео 5–8 минут · скоро здесь"
-            />
-            <div>
+        <section id="expert" className="bg-neutral-950 text-white">
+          <div className="mx-auto grid max-w-6xl items-center gap-12 px-4 py-20 lg:grid-cols-[0.9fr_1.1fr]">
+            <div className="order-2 lg:order-1">
               <p className="text-sm font-bold uppercase tracking-widest text-primary">Ваш эксперт</p>
-              <h2 className="mt-3 font-display text-2xl font-semibold leading-tight sm:text-4xl">
+              <h2 className="mt-3 font-display text-3xl font-semibold leading-tight sm:text-5xl">
                 {EXPERT.name}
               </h2>
-              <p className="mt-2 text-lg font-semibold text-muted-foreground">{EXPERT.role}</p>
-              <p className="mt-5 text-lg text-pretty">
-                Более {EXPERT.years} лет в кадровом делопроизводстве. Не теоретик, а практик:
-                знает, как документы выглядят в реальной компании, где чаще всего ошибаются и о чём
-                спрашивают при проверках.
+              <p className="mt-2 text-lg font-semibold text-white/65">Бизнес-тренер, HR-консультант и коуч ICU</p>
+              <p className="mt-5 text-lg leading-relaxed text-white/80 text-pretty">
+                Помогаю людям и компаниям развивать высокоэффективные команды — от обучения и подбора персонала до выстраивания кадровых процессов.
               </p>
-              <ul className="mt-6 grid gap-3">
+              <ul className="mt-7 grid gap-4">
                 {[
-                  `${EXPERT.years}+ лет ежедневной практики в кадрах`,
-                  "Объясняет на живых примерах, без канцелярита",
-                  "Следит за каждым изменением в трудовом законодательстве РК",
-                  `Ведёт онлайн-занятия и очные группы в городе ${EXPERT.city}`,
+                  "Более 15 лет практического опыта в HR и управлении персоналом",
+                  "Основатель рекрутингового агентства и учебного центра JAŃA JUMYS",
+                  "Бизнес-тренер по развитию высокоэффективных сотрудников и команд",
+                  "Коуч Международной ассоциации ICU",
                 ].map((item) => (
-                  <li key={item} className="grid grid-cols-[auto_minmax(0,1fr)] items-start gap-3">
-                    <span className="mt-0.5 grid size-6 shrink-0 place-items-center rounded-full bg-accent">
-                      <Check className="size-4 text-primary" aria-hidden />
-                    </span>
-                    <span className="font-medium">{item}</span>
+                  <li key={item} className="border-l border-white/25 pl-4 text-white/85">
+                    {item}
                   </li>
                 ))}
               </ul>
             </div>
+            <figure className="order-1 overflow-hidden rounded-3xl bg-neutral-900 lg:order-2">
+              <img src="/images/mira-kassimova-portrait.jpg" alt="Мира Касимова" className="aspect-[4/3] w-full object-cover object-[center_35%]" />
+            </figure>
+          </div>
+        </section>
+
+        <section id="services" className="mx-auto max-w-6xl px-4 py-20">
+        <SectionHeading eyebrow="HR и развитие персонала" title="Чем я могу помочь?" text="Обучение и сопровождение для специалистов, команд и бизнеса." />
+          <div className="mt-10 grid gap-4 md:grid-cols-2">
+            {HR_SERVICES.map((service, index) => (
+              <article key={service} className="flex gap-4 rounded-2xl border bg-card p-5">
+                <span className="font-display text-sm text-primary">0{index + 1}</span>
+                <p className="font-medium">{service}</p>
+              </article>
+            ))}
           </div>
         </section>
 
